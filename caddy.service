@@ -1,0 +1,17 @@
+[Unit]
+Description=Caddy reverse proxy — jesiel.cloud
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=dev
+Group=dev
+ExecStart=/usr/local/bin/caddy run --config /home/dev/evolution-api/Caddyfile --adapter caddyfile
+ExecReload=/usr/local/bin/caddy reload --config /home/dev/evolution-api/Caddyfile --adapter caddyfile
+TimeoutStopSec=5s
+Restart=on-failure
+RestartSec=5s
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target
